@@ -2,34 +2,44 @@ using UnityEngine;
 using TMPro;
 public class ScoreBoardManager : MonoBehaviour
 {
-     public static int savedScore = 0;   // puntos de niveles ya superados
-    private int score;
-    [SerializeField] TMP_Text scoreBoardText;
+     public static int savedScorePot = 0, savedScoreCoin = 0;   // puntos de niveles ya superados
+    private int scorePot,scoreCoin;
+    [SerializeField] TMP_Text scoreBoardTextPot,scoreBoardTextCoin;
 
     void Start()
     {
-        score = savedScore;
+        scorePot = savedScorePot;
+        scoreCoin = savedScoreCoin;
         UpdateText();
     }
 
-    public void IncreaseScore(int amount)
+     public void IncreaseCoin(int amount)
     {
-        score += amount;
+        scoreCoin += amount;
+        UpdateText();
+    }
+
+    public void IncreasePotion(int amount)
+    {
+        scorePot += amount;
         UpdateText();
     }
 
     public void SaveScore()             // se llama al superar el nivel
     {
-        savedScore = score;
+        savedScorePot = scorePot;
+        savedScoreCoin = scoreCoin;
     }
 
     public static void ResetAll()       // se llama al empezar partida nueva
     {
-        savedScore = 0;
+        savedScorePot = 0;
+        savedScoreCoin = 0;
     }
 
     void UpdateText()
     {
-        if (scoreBoardText) scoreBoardText.text = "PUNTUACION: " +score.ToString();
+        if (scoreBoardTextPot) scoreBoardTextPot.text = "x" + scorePot.ToString();
+        if (scoreBoardTextCoin) scoreBoardTextCoin.text = "x" + scoreCoin.ToString();
     }
 }

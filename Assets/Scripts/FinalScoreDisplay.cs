@@ -8,7 +8,7 @@ public class FinalScoreDisplay : MonoBehaviour
     void Start()
     {
         if (finalScoreText){
-            finalScoreText.text = "Puntuación final: " + ScoreBoardManager.savedScore;
+            finalScoreText.text = "Puntuación final: " + ScoreBoardManager.savedScoreCoin;
         }
     }
 

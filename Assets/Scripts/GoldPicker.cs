@@ -21,7 +21,7 @@ public class GoldPicker : MonoBehaviour
         {
             Debug.Log("Moneda tocada por: " + other.name + " | tag: " + other.tag);
             ScoreBoardManager scoreBoardManager = FindAnyObjectByType<ScoreBoardManager>();
-            if (scoreBoardManager) scoreBoardManager.IncreaseScore(1);
+            if (scoreBoardManager) scoreBoardManager.IncreaseCoin(1);
             Destroy(this.gameObject);
         }
     }

@@ -5,7 +5,7 @@ public class RocketMover : MonoBehaviour
     private Rigidbody _rigidbody;
     public float _speed;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    
+    [SerializeField] bool _fromPlayer; // márcalo solo en el prefab del jugador
     void Awake()
     {
         _rigidbody = GetComponent<Rigidbody>();
@@ -22,6 +22,24 @@ public class RocketMover : MonoBehaviour
     }
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player")) Destroy(this.gameObject);
+        if (_fromPlayer)
+        {
+        if (other.CompareTag("Enemy"))
+        {
+            EnemyHealth enemy = other.GetComponentInParent<EnemyHealth>();
+            if (enemy != null) enemy.TakeDamage();
+            Destroy(gameObject);
+        }
+        }
+        else if (other.CompareTag("Player"))
+        {
+            PlayerHealth health = other.GetComponentInParent<PlayerHealth>();
+            if (health != null) health.TakeDamage();
+            Destroy(gameObject);
+        }
+
     }
+    
+
+
 }

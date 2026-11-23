@@ -5,10 +5,17 @@ public class LevelController : MonoBehaviour
 {
     private bool isReload;
     [SerializeField] private float reloadLapseLime = 1f;
+    [SerializeField] GameObject _gate;               // la puerta (se oculta al empezar)
+    [SerializeField] int _potionsNeeded = 3;           // monedas/llaves necesarias
+    //[SerializeField] int _killsNeeded = 0;           // enemigos a eliminar (0 = no se exige)
+    [SerializeField] bool _requireMechanism = false; // punto extra: mecanismo
+    int _potions, _kills;
+    bool _mechanismDone;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         isReload = false;
+        if (_gate) _gate.SetActive(false); // la puerta empieza oculta
     }
 
     // Update is called once per frame
@@ -36,5 +43,36 @@ public class LevelController : MonoBehaviour
     {
         int CurrentScene = SceneManager.GetActiveScene().buildIndex;
         SceneManager.LoadScene(CurrentScene);
+    }
+
+     public void AddPotion()
+    {
+        _potions++;
+        Debug.Log($"Monedas: {_potions}/{_potionsNeeded}");
+        CheckGate();
+    }
+
+
+    /*public void AddKill()
+    {
+        _kills++;
+        Debug.Log($"Enemigos: {_kills}/{_killsNeeded}");
+        CheckGate();
+    }*/
+
+    public void MechanismActivated()
+    {
+        _mechanismDone = true;
+        CheckGate();
+    }
+
+    void CheckGate()
+    {
+        bool potionsOk = _potions >= _potionsNeeded;
+        //bool killsOk = _kills >= _killsNeeded; // con 0 siempre es true
+        bool mechanismOk = !_requireMechanism || _mechanismDone;
+
+        //if (coinsOk && killsOk && mechanismOk && _gate) _gate.SetActive(true);
+        if (potionsOk  && mechanismOk && _gate) _gate.SetActive(true);
     }
 }

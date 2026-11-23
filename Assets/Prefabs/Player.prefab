@@ -104,6 +104,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6764287908655788466, guid: 3952320b829861c43a3d35d52b1d9759, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3153878437569774093}
+    - targetCorrespondingSourceObject: {fileID: 6764287908655788466, guid: 3952320b829861c43a3d35d52b1d9759, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8832094115497751025}
   m_SourcePrefab: {fileID: 100100000, guid: 3952320b829861c43a3d35d52b1d9759, type: 3}
 --- !u!4 &2372833197724231006 stripped
 Transform:
@@ -185,8 +188,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControler
   move: {x: 0, y: 0}
+  mousePos: {x: 0, y: 0}
+  _lookAtPos: {x: 0, y: 0, z: 0}
   speed: 5
   ThrustForce: 10000
+  _clickableLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  _rocketPrefab: {fileID: 0}
+  _fireStartPos: {fileID: 0}
 --- !u!65 &3153878437569774093
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -208,3 +218,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5812626, y: 1.8328378, z: 0.38492775}
   m_Center: {x: -0.0007305145, y: 0.8733157, z: -0.04337883}
+--- !u!114 &8832094115497751025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3145253703257898980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 583f6187c72a6d64285695aa5140f64d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  _livesBar:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  _lives: 0

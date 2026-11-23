@@ -38,6 +38,7 @@ public class PlayerControler : MonoBehaviour
         {
             Fire(); // True o false si el botón está pulsado o no.
         }
+        LookAtMouse();
     }
     private void Move(){
 
@@ -107,6 +108,14 @@ public class PlayerControler : MonoBehaviour
     {
         RocketMover newProjectile = Instantiate(_rocketPrefab, _fireStartPos.position, this.transform.rotation).GetComponent<RocketMover>();
         newProjectile.transform.LookAt(_lookAtPos);
+    }
+
+    private void LookAtMouse()
+    {
+        Vector3 dir = _lookAtPos - transform.position;
+        dir.y = 0;
+        if (dir.sqrMagnitude < 0.01f) return; // evita girar de forma rara si el ratón está encima del jugador
+        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(dir), 5f * Time.deltaTime);
     }
 
 }

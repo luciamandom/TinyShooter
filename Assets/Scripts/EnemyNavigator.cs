@@ -5,7 +5,7 @@ using System.Collections;
 public class EnemyNavigator : MonoBehaviour
 {
     private NavMeshAgent _navMeshAgent;
-   [SerializeField]private PlayerControler _player;
+    [SerializeField]private PlayerControler _player;
     [SerializeField] private GameObject  _rocketPrefab; 
     [SerializeField] Transform _rocketSpawnPoint;
     [SerializeField]float _fireRate;
