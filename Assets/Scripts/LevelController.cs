@@ -9,6 +9,7 @@ public class LevelController : MonoBehaviour
     [SerializeField] int _potionsNeeded = 3;           // monedas/llaves necesarias
     //[SerializeField] int _killsNeeded = 0;           // enemigos a eliminar (0 = no se exige)
     [SerializeField] bool _requireMechanism = false; // punto extra: mecanismo
+    [SerializeField] GameObject _mechanism; // el objeto mecanismo de la escena
     int _potions, _kills;
     bool _mechanismDone;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -73,6 +74,10 @@ public class LevelController : MonoBehaviour
         bool mechanismOk = !_requireMechanism || _mechanismDone;
 
         //if (coinsOk && killsOk && mechanismOk && _gate) _gate.SetActive(true);
-        if (potionsOk  && mechanismOk && _gate) _gate.SetActive(true);
+        if (potionsOk && mechanismOk && _gate)
+        {
+            _gate.SetActive(true);
+            if (_mechanism) Destroy(_mechanism); // el mecanismo desaparece al abrirse la puerta
+        }
     }
 }
