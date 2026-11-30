@@ -3,16 +3,35 @@ using System.Collections;
 
 public class EnemySpawner : MonoBehaviour
 {
-    [SerializeField] GameObject _enemyPrefab;   // prefab del enemigo (desde la carpeta Project)
-    [SerializeField] Transform _spawnPoint;     // opcional: si está vacío usa la posición del portal
-    [SerializeField] float _spawnRate = 5f;     // segundos entre enemigos
-    [SerializeField] int _maxEnemies = 0;       // 0 = sin límite
+    [SerializeField] GameObject _enemyPrefab;
+    [SerializeField] Transform _spawnPoint;
+    [SerializeField] float _spawnRate = 5f;
+    [SerializeField] int _maxEnemies = 0;
+    [SerializeField] bool _stopWhenPlayerLeaves = false; // false = una vez activado, sigue para siempre
 
     int _spawned;
+    bool _activated;
+    Coroutine _routine;
 
-    void Start()
+    // Ya no hay Start(): el portal espera al trigger
+
+    private void OnTriggerEnter(Collider other)
     {
-        StartCoroutine(SpawnRoutine());
+        if (other.CompareTag("Player") && !_activated)
+        {
+            _activated = true;
+            _routine = StartCoroutine(SpawnRoutine());
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (_stopWhenPlayerLeaves && other.CompareTag("Player") && _routine != null)
+        {
+            StopCoroutine(_routine);
+            _routine = null;
+            _activated = false; // podrá reactivarse al volver
+        }
     }
 
     IEnumerator SpawnRoutine()
@@ -20,14 +39,9 @@ public class EnemySpawner : MonoBehaviour
         while (_maxEnemies == 0 || _spawned < _maxEnemies)
         {
             yield return new WaitForSeconds(_spawnRate);
-            SpawnEnemy();
+            Transform point = _spawnPoint ? _spawnPoint : transform;
+            Instantiate(_enemyPrefab, point.position, point.rotation);
+            _spawned++;
         }
-    }
-
-    void SpawnEnemy()
-    {
-        Transform point = _spawnPoint ? _spawnPoint : transform;
-        Instantiate(_enemyPrefab, point.position, point.rotation);
-        _spawned++;
     }
 }

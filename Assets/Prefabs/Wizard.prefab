@@ -473,6 +473,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wizard
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 39cbb8f98a5d42b4883c6a61ce1ab20b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -498,6 +502,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 39cbb8f98a5d42b4883c6a61ce1ab20b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6561432042309597762}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 39cbb8f98a5d42b4883c6a61ce1ab20b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8640115676906404222}
   m_SourcePrefab: {fileID: 100100000, guid: 39cbb8f98a5d42b4883c6a61ce1ab20b, type: 3}
 --- !u!1 &3918802909907795981 stripped
 GameObject:
@@ -517,9 +524,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyNavigator
   _player: {fileID: 0}
-  _rocketPrefab: {fileID: 0}
+  _rocketPrefab: {fileID: 7684115226704434347, guid: b6c6c7e885a6a2d4f8dd864cf7ff633d, type: 3}
   _rocketSpawnPoint: {fileID: 4646827267542090272}
-  _fireRate: 1
+  _fireRate: 3
+  _detectionRadius: 30
 --- !u!114 &7669889395780231814
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -533,7 +541,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   _maxHealth: 5
-  _healthBar: {fileID: 0}
+  _healthBar: {fileID: 8057044549027851131}
 --- !u!195 &1148066772749389440
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -605,6 +613,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &8640115676906404222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3918802909907795981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f275476ad42a42e4180788b2c9391b78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasRotationController
 --- !u!4 &4407250348044065463 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 39cbb8f98a5d42b4883c6a61ce1ab20b, type: 3}

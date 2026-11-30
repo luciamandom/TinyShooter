@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 public class PlayerControler : MonoBehaviour
 {
     public Vector2 move,mousePos;
-    bool jump, isGrounded, _isAttack;
+    bool jump, isGrounded;
     Rigidbody rb;
     public Vector3 _lookAtPos;
     float directionX, directionZ;
@@ -19,25 +19,30 @@ public class PlayerControler : MonoBehaviour
     [SerializeField] LayerMask _clickableLayers; // Permite elegir en el Inspector qué capas puede detectar el ratón
     [SerializeField] private GameObject  _rocketPrefab; 
     [SerializeField] Transform _fireStartPos;
+    [SerializeField] Transform _model;
+    [SerializeField] LayerMask _groundLayers;   // marca "Ground" en el Inspector
+    [SerializeField] int _maxJumps = 5;
+    int _jumpsLeft;
+    int _groundContacts;
     void Start()
     {
         //rb = GetComponentInChildren<Rigidbody>();
         rb = GetComponent<Rigidbody>();
+        _jumpsLeft = _maxJumps;
         
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (_groundContacts > 0 && rb.linearVelocity.y <= 0.1f)
+        _jumpsLeft = _maxJumps;
         Move();
         if (jump)
         {
         Jump();
         }
-        if (_isAttack)
-        {
-            Fire(); // True o false si el botón está pulsado o no.
-        }
+        
         LookAtMouse();
     }
     private void Move(){
@@ -46,8 +51,8 @@ public class PlayerControler : MonoBehaviour
         //directionZ = move.y;
 
         //transform.Translate(directionX * speed * Time.deltaTime, 0, directionZ * Time.deltaTime * speed);
-        
-        Vector3 dir = transform.right * move.x + transform.forward * move.y;
+        Vector3 dir = new Vector3(move.x, 0, move.y);
+        //Vector3 dir = transform.right * move.x + transform.forward * move.y;
         Vector3 v = rb.linearVelocity;
         rb.linearVelocity = new Vector3(dir.x * speed, v.y, dir.z * speed);
     }
@@ -60,7 +65,7 @@ public class PlayerControler : MonoBehaviour
 
     private void Jump()
     {
-        Debug.Log("Jumping!");//Para ver en la consola si está corriendo en Unity
+        /*Debug.Log("Jumping!");//Para ver en la consola si está corriendo en Unity
         //if (!isGrounded) return;
         //rb.AddRelativeForce(Vector3.up * ThrustForce * Time.fixedDeltaTime);
         Vector3 v = rb.linearVelocity;
@@ -68,7 +73,16 @@ public class PlayerControler : MonoBehaviour
         rb.linearVelocity = v;
         rb.AddForce(Vector3.up * ThrustForce * Time.fixedDeltaTime);
         //rb.GetAccumulatedForce(Vector3.down,)
+        jump = false;*/
+
         jump = false;
+        if (_jumpsLeft <= 0) return;
+        _jumpsLeft--;
+
+        Vector3 v = rb.linearVelocity;
+        v.y = 0;
+        rb.linearVelocity = v;
+        rb.AddForce(Vector3.up * ThrustForce * Time.fixedDeltaTime);
     }
    
    
@@ -78,18 +92,18 @@ public class PlayerControler : MonoBehaviour
         jump = value.isPressed;
     }
 
-    /*private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Ground Trigger!");
-        isGrounded = true;
+        Debug.Log("Trigger con: " + other.name + " | esSuelo: " + IsGround(other) + " | contactos: " + _groundContacts);
+        if (IsGround(other)) _groundContacts++;
     }
     private void OnTriggerExit(Collider other)
     {
-        isGrounded = false;
-    }*/
+        if (IsGround(other)) _groundContacts--;
+    }
     public void OnAttack(InputValue value)
     {
-        _isAttack = value.isPressed; // True o false si el botón está pulsado o no.
+        if (value.isPressed) Fire(); // un disparo por cada clic
     }
     public void OnMouseMove(InputValue value)
     {
@@ -106,16 +120,25 @@ public class PlayerControler : MonoBehaviour
 
     private void Fire()
     {
+        UpdateMousePosInWorld();//lo llamo porque si no podría disparar a un punto desfasado si 
+        //le doy a click varias veces
+        Vector3 target = new Vector3(_lookAtPos.x, _fireStartPos.position.y, _lookAtPos.z);
         RocketMover newProjectile = Instantiate(_rocketPrefab, _fireStartPos.position, this.transform.rotation).GetComponent<RocketMover>();
-        newProjectile.transform.LookAt(_lookAtPos);
+        newProjectile.transform.LookAt(target);
     }
 
     private void LookAtMouse()
     {
-        Vector3 dir = _lookAtPos - transform.position;
-        dir.y = 0;
-        if (dir.sqrMagnitude < 0.01f) return; // evita girar de forma rara si el ratón está encima del jugador
-        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(dir), 5f * Time.deltaTime);
+         Vector3 dir = _lookAtPos - transform.position;
+    dir.y = 0;
+    if (dir.sqrMagnitude < 0.25f) return;
+    Quaternion target = Quaternion.LookRotation(dir);
+    _model.rotation = Quaternion.RotateTowards(_model.rotation, target, 180f * Time.deltaTime);
+    }
+
+    bool IsGround(Collider other)
+    {
+        return (_groundLayers.value & (1 << other.gameObject.layer)) != 0;
     }
 
 }
