@@ -527,7 +527,7 @@ MonoBehaviour:
   _rocketPrefab: {fileID: 7684115226704434347, guid: b6c6c7e885a6a2d4f8dd864cf7ff633d, type: 3}
   _rocketSpawnPoint: {fileID: 4646827267542090272}
   _fireRate: 3
-  _detectionRadius: 30
+  _detectionRadius: 15
 --- !u!114 &7669889395780231814
 MonoBehaviour:
   m_ObjectHideFlags: 0
