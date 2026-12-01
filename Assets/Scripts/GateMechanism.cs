@@ -12,8 +12,6 @@ public class Mechanism : MonoBehaviour
         LevelController levelController = FindAnyObjectByType<LevelController>();
         if (levelController) levelController.MechanismActivated();
 
-        
-
-        // aquí puedes cambiar el color, girar la palanca, reproducir un sonido...
+       
     }
 }
